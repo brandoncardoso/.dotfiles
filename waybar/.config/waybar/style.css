@@ -27,11 +27,12 @@ window#waybar {
 }
 
 #workspaces button {
-  min-width: 24px;
   border-radius: 4px;
+  min-width: 0;
   color: rgba(255,255,255,0.6);
   background: transparent;
-  padding: 0 4px;
+  margin-right: 2px;
+  padding: 0 12px;
 }
 
 #workspaces button.active {
