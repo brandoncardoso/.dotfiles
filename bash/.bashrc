@@ -143,8 +143,6 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-export PATH="$PATH:/home/bran/.influxdb/"
-
 PATH="$HOME/.cargo/bin:$PATH"
 export PATH
 
