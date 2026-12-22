@@ -18,6 +18,7 @@ return {
 			local cmp = require('cmp')
 			local cmp_lsp = require('cmp_nvim_lsp')
 			local luasnip = require('luasnip')
+			require('lsp.cmp_client_commands').setup()
 
 			-- defaults for all language servers
 			vim.lsp.config('*', {
@@ -98,13 +99,9 @@ return {
 					['<C-Space>'] = cmp.mapping.complete(),
 					['<C-e>'] = cmp.mapping.abort(),
 					['<CR>'] = cmp.mapping(function(fallback)
-						if cmp.visible() then
-							if luasnip.expandable() then
-								luasnip.expand()
-							else
-								cmp.confirm({ select = true })
-							end
-						else
+						if cmp.visible() and luasnip.expandable() then
+							luasnip.expand()
+						elseif not (cmp.visible() and cmp.confirm({ select = true })) then
 							fallback()
 						end
 					end),
